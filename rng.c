@@ -1,5 +1,5 @@
 /**
- * @file: rng.c
+ *  @file: rng.c
  *  @author: Isaic Cruse
  *
  *  This file contains functions for generating pesduorandom numbers
@@ -7,15 +7,12 @@
  *  distribution and the exponential distribution. 
 */
 
+#include "rng.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <inttypes.h>
 #include <math.h>
 #include <assert.h>
-
-double uniform(double min, double max, uint64_t *state);
-uint64_t xorshift64(uint64_t *state);
-double exponential(double rate, uint64_t *state);
 
 /*
  * Function:  xorshift64 
@@ -77,25 +74,4 @@ double exponential(double rate, uint64_t *state){
     double u = uniform(0, 1, state);
     double value = -log(1.0 - u)/rate;
     return value;
-}
-
-
-int main() {
-    uint64_t seed = 88172645463325252ULL;
-    double sum = 0.0;
-    double sum_sq = 0.0;
-    long N = 10;
-
-    for (long i = 0; i < N; i++) {
-        //double value = uniform(5,10,&seed);
-        double value = exponential(100, &seed);
-        printf("%f\n", value);
-        sum += value; 
-        sum_sq += value * value;
-    }
-    double mean = sum/N;
-    double var = (sum_sq/N) - (mean * mean);
-
-    printf("mean: %f, var: %f", mean, var);
-    return 0;
 }
