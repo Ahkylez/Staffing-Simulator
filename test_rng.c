@@ -41,7 +41,7 @@ static void testUniformVar(double a, double b, uint64_t *seed){
     double mean = sum/SAMPLES;
     double got = (sum_sq/SAMPLES) - (mean * mean);
     double want = pow((b - a),2)/12.0;
-    double stdErr = fabs(b - a) / sqrt(12 * SAMPLES);
+    double stdErr = pow(b - a, 2) / sqrt(180.0 * SAMPLES);
     checkClose("uniform variance", got, want, stdErr *3);
 }
 
@@ -68,7 +68,7 @@ static void testExpVar(double rate, uint64_t *seed){
     double mean = sum/SAMPLES;
     double got = (sum_sq/SAMPLES) - (mean * mean);
     double want = 1.0/pow(rate, 2);
-    double stdErr = 1.0 / (rate * sqrt(SAMPLES));
+    double stdErr = want * sqrt(8.0 / SAMPLES);    
     checkClose("exponential variance", got, want, stdErr *3);
 }
 
